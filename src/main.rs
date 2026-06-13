@@ -17,6 +17,7 @@ struct Coord {
     z: f32
 }
 
+#[derive(Clone, Copy)]
 struct ScreenCoord {
     x: isize,
     y: isize
@@ -61,9 +62,17 @@ impl Coord {
             y: screen_y.round() as isize
         }
     }
-
+    
     fn project_3d(&mut self) -> Self {
-        Coord::new(self.x / self.z, self.y / self.z, self.z)
+        // Calculate the aspect ratio dynamically
+        let aspect_ratio = WIDTH as f32 / HEIGHT as f32;
+        
+        // Divide x by the aspect ratio to squash it horizontally
+        Coord::new(
+            (self.x / aspect_ratio) / self.z, 
+            self.y / self.z, 
+            self.z
+        )
     }
 
     fn translate_z(&mut self, dz: f32) -> Self {
@@ -192,28 +201,55 @@ fn main() {
 
     window.set_target_fps(FPS);
 
-    let mut vertices: [Coord; 8] = [
+    let mut vertices = [
         Coord::new(0.25, 0.25, 0.25),
         Coord::new(-0.25, 0.25, 0.25),
-        Coord::new(0.25, -0.25, 0.25),
         Coord::new(-0.25, -0.25, 0.25),
+        Coord::new(0.25, -0.25, 0.25),
         
         Coord::new(0.25, 0.25, -0.25),
         Coord::new(-0.25, 0.25, -0.25),
-        Coord::new(0.25, -0.25, -0.25),
-        Coord::new(-0.25, -0.25, -0.25)
+        Coord::new(-0.25, -0.25, -0.25),
+        Coord::new(0.25, -0.25, -0.25)
+    ];
+
+    let faces: &[&[usize]] = &[
+        &[0, 1, 2, 3], // Front face
+        &[4, 5, 6, 7], // Back face
+        &[0, 4],       // Connecting edges
+        &[1, 5],
+        &[2, 6],
+        &[3, 7]
     ];
 
     let dt: f32 = 1.0 / (FPS as f32);
-    let mut angle = 0.0;
+    let color: RGB = RGB::new(255,0,0);
+    let camera_dist: f32 = 1.0;
+
+    let mut angle: f32 = 0.0;
+    let mut projected_verts = [ScreenCoord::new(0, 0); 8];
 
     while window.is_open() && !window.is_key_down(Key::Escape) {
         angle += PI * dt;
-
         screen.clear();
         
-        for vert in vertices.iter_mut() {            
-            Draw::square(&mut screen, vert.rotate_xz(angle).translate_z(1.0).project_3d().to_screen(), 10, &RGB::new(255, 0, 0));
+        // Transform the 3D geometry into 2D space exactly once per vertex
+        for (i, vert) in vertices.iter_mut().enumerate() {            
+            projected_verts[i] = vert
+                .rotate_xz(angle)
+                .translate_z(camera_dist)
+                .project_3d()
+                .to_screen();
+        }
+
+        // Draw the lines using the pre-calculated screen coordinates
+        for face in faces.iter() {
+            for i in 0..face.len() {
+                let p1 = projected_verts[face[i]];
+                let p2 = projected_verts[face[(i + 1) % face.len()]];
+                
+                Draw::line(&mut screen, p1, p2, 1, &color);
+            }
         }
 
         window.update_with_buffer(&screen.pixels, WIDTH, HEIGHT).unwrap()
