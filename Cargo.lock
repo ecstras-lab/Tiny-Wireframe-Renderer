@@ -59,13 +59,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "custom-3d"
-version = "0.1.0"
-dependencies = [
- "minifb",
-]
-
-[[package]]
 name = "dlib"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -612,6 +605,13 @@ dependencies = [
  "once_cell",
  "rustix",
  "windows-sys",
+]
+
+[[package]]
+name = "tiny3d-rs"
+version = "0.1.0"
+dependencies = [
+ "minifb",
 ]
 
 [[package]]
