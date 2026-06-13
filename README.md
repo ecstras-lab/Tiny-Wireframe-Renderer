@@ -1,15 +1,15 @@
 <p align="center">
   <img 
-    width="1701" 
-    height="284" 
-    alt="Name" 
-    src="https://github.com/user-attachments/assets/ee82af6e-c99b-4c37-bfd1-ad6a60c66f83" />
+    width="1701"
+    height="284"
+    alt="Name"
+    src="media/name.png" />
 </p>
 <p align="center">
   <br><br><br>
   <img 
-    alt="Dragon" 
-    src="https://github.com/user-attachments/assets/7f97ce9f-0ec3-43aa-a3bf-ae30384c9e8c" />
+    alt="Dragon"
+    src="media/dragon.svg" />
   <br><br><br>
 </p>
 
