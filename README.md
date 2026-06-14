@@ -22,7 +22,7 @@ A custom 3D wireframe renderer built from scratch in Rust, implementing a comple
 The renderer includes several built in capabilities.
 
 * **Custom Math:** The engine handles all math and transformations internally. It converts 3D world coordinates into screen space using perspective projection.
-* **Software Rasterization:** It features a custom line drawing function based on the Bresenham algorithm to connect points and form wireframe faces. It writes these pixels directly into a flat array buffer.
+* **Software Rasterization:** It features a custom line drawing function based on simple linear interpolation (DDA algorithm) to connect points and form wireframe faces. It writes these pixels directly into a flat array buffer.
 * **Procedural Generation:** You can generate complex procedural shapes with the built in math functions. It can build a torus knot by calculating tangents and normals to extrude a shape along a mathematical curve.
 * **Model Loading:** The project provides an OBJ file parser to load custom 3D models. It reads vertices and face data from the text file and automatically centers the bounding box around the origin.
 
